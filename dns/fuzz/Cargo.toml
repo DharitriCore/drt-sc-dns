@@ -1,0 +1,28 @@
+
+[package]
+name = "dns-fuzz"
+version = "0.0.0"
+authors = ["contact@dharitri.org"]
+publish = false
+edition = "2018"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.3"
+numbat-wasm = { version = "0.29.2", git = "https://github.com/DharitriCore/drt-rs-sdk", rev = "c046d56ebeb22126f912f8f5e9977ef4a1342966" }
+numbat-wasm-debug = { version = "0.29.2", git = "https://github.com/DharitriCore/drt-rs-sdk", rev = "c046d56ebeb22126f912f8f5e9977ef4a1342966" }
+
+[dependencies.dns]
+path = ".."
+
+# Prevent this from interfering with workspaces
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "fuzz_value_state"
+path = "fuzz_targets/fuzz_value_state.rs"
+test = false
+doc = false
