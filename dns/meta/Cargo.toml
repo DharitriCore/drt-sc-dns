@@ -1,0 +1,19 @@
+[package]
+name = "numbat-wasm-sc-dns-abi"
+version = "0.0.0"
+authors = ["contact@dharitri.org"]
+edition = "2018"
+publish = false
+
+[dependencies.numbat-wasm-sc-dns]
+path = ".."
+
+[dependencies.numbat-wasm]
+version = "0.34.0"
+git = "https://github.com/DharitriCore/drt-rs-sdk"
+branch = "release/numbat-wasm-rs-v0.34.0"
+
+[dependencies.numbat-wasm-debug]
+version = "0.34.0"
+git = "https://github.com/DharitriCore/drt-rs-sdk"
+branch = "release/numbat-wasm-rs-v0.34.0"
